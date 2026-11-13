@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Usuario;
 use App\Models\Plano;
+use App\Enums\TipoPerfil;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 
@@ -13,7 +14,13 @@ class UsuarioFactory extends Factory
 
     public function definition(): array
     {
-        $perfis = ['ESPECTADOR', 'SOCIO', 'COMEDIANTE', 'FUNCIONARIO', 'ADMIN'];
+        $perfis = [
+            TipoPerfil::ESPECTADOR->value,
+            TipoPerfil::SOCIO->value,
+            TipoPerfil::COMEDIANTE->value,
+            TipoPerfil::FUNCIONARIO->value,
+            TipoPerfil::ADMIN->value,
+        ];
 
         return [
             'plano_id' => Plano::inRandomOrder()->first()?->id,
@@ -29,4 +36,27 @@ class UsuarioFactory extends Factory
             'biometria' => fake()->boolean(),
         ];
     }
+
+    /**
+     * Define a state for a Socio (member) linked to a given Plano.
+     */
+    public function socio(Plano $plano)
+    {
+        return $this->state(fn (array $attributes) => [
+            'tipo_perfil' => TipoPerfil::SOCIO->value,
+            'plano_id' => $plano->id,
+        ]);
+    }
+
+    /**
+     * Define a state for an Espectador (viewer) without a plano.
+     */
+    public function espectador()
+    {
+        return $this->state(fn (array $attributes) => [
+            'tipo_perfil' => TipoPerfil::ESPECTADOR->value,
+            'plano_id' => null,
+        ]);
+    }
 }
+?>
