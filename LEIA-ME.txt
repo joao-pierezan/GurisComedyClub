@@ -1,0 +1,2 @@
+Extraia este zip na RAIZ do projeto (C:\laragon\www\GurisComedyClub), mesclando as pastas.
+Depois siga as instrucoes passadas no chat (apagar a migration padrao de users, ajustar .env, migrate:fresh --seed).
