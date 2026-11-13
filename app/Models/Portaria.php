@@ -4,11 +4,14 @@ namespace App\Models;
 
 use App\Enums\LocalAcesso;
 use App\Enums\MetodoLeitura;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Portaria extends Model
 {
+    use HasFactory;
+
     protected $table = 'portarias';
 
     protected $fillable = [
@@ -30,7 +33,7 @@ class Portaria extends Model
 
     public function usuario(): BelongsTo
     {
-        return $this->belongsTo(Usuario::class);
+        return $this->belongsTo(Usuario::class, 'usuario_id');
     }
 
     public function ingressoReserva(): BelongsTo

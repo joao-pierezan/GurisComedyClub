@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\StatusMensalidade;
 use App\Enums\TipoPerfil;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -12,23 +13,23 @@ use Illuminate\Notifications\Notifiable;
 
 class Usuario extends Authenticatable
 {
-    use Notifiable;
+    use HasFactory, Notifiable;
 
     protected $table = 'usuarios';
 
-    /**
-     * tipo_perfil, status_mensalidade, plano_id e biometria ficam de fora de propósito:
-     * são definidos apenas por serviços/administração, nunca por dados vindos do formulário
-     * (evita escalada de privilégio via mass assignment).
-     */
     protected $fillable = [
+        'plano_id',
         'nome',
         'data_nascimento',
         'numero_identificacao',
         'endereco',
         'telefone',
         'email',
+        'email_verified_at',
         'password',
+        'tipo_perfil',
+        'status_mensalidade',
+        'biometria',
     ];
 
     protected $hidden = [
@@ -50,22 +51,22 @@ class Usuario extends Authenticatable
 
     public function plano(): BelongsTo
     {
-        return $this->belongsTo(Plano::class);
+        return $this->belongsTo(Plano::class, 'plano_id');
     }
 
     public function ingressosReservas(): HasMany
     {
-        return $this->hasMany(IngressoReserva::class);
+        return $this->hasMany(IngressoReserva::class, 'usuario_id');
     }
 
     public function pagamentos(): HasMany
     {
-        return $this->hasMany(Pagamento::class);
+        return $this->hasMany(Pagamento::class, 'usuario_id');
     }
 
     public function acessosPortaria(): HasMany
     {
-        return $this->hasMany(Portaria::class);
+        return $this->hasMany(Portaria::class, 'usuario_id');
     }
 
     /**

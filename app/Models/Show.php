@@ -3,12 +3,15 @@
 namespace App\Models;
 
 use App\Enums\StatusShow;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Show extends Model
 {
+    use HasFactory;
+
     protected $table = 'shows';
 
     protected $fillable = [
@@ -41,6 +44,11 @@ class Show extends Model
 
     public function ingressosReservas(): HasMany
     {
-        return $this->hasMany(IngressoReserva::class);
+        return $this->hasMany(IngressoReserva::class, 'show_id');
+    }
+
+    public function apresentacoes(): HasMany
+    {
+        return $this->hasMany(Apresentacao::class, 'show_id');
     }
 }

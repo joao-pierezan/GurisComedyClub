@@ -5,17 +5,16 @@ namespace App\Models;
 use App\Enums\MetodoPagamento;
 use App\Enums\OrigemPagamento;
 use App\Enums\StatusPagamento;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Pagamento extends Model
 {
+    use HasFactory;
+
     protected $table = 'pagamentos';
 
-    /**
-     * Regra de negócio (garantida no serviço de pagamentos): origem INGRESSO exige
-     * ingresso_reserva_id; origem MENSALIDADE exige plano_id.
-     */
     protected $fillable = [
         'usuario_id',
         'ingresso_reserva_id',
@@ -42,7 +41,7 @@ class Pagamento extends Model
 
     public function usuario(): BelongsTo
     {
-        return $this->belongsTo(Usuario::class);
+        return $this->belongsTo(Usuario::class, 'usuario_id');
     }
 
     public function ingressoReserva(): BelongsTo
@@ -52,6 +51,6 @@ class Pagamento extends Model
 
     public function plano(): BelongsTo
     {
-        return $this->belongsTo(Plano::class);
+        return $this->belongsTo(Plano::class, 'plano_id');
     }
 }

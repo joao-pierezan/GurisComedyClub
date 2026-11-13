@@ -4,18 +4,17 @@ namespace App\Models;
 
 use App\Enums\StatusIngresso;
 use App\Enums\TipoIngresso;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class IngressoReserva extends Model
 {
+    use HasFactory;
+
     protected $table = 'ingressos_reservas';
 
-    /**
-     * Criar/atualizar sempre a partir de dados validados (Form Request) e pelo serviço de
-     * ingressos; nunca com $request->all().
-     */
     protected $fillable = [
         'usuario_id',
         'show_id',
@@ -41,17 +40,17 @@ class IngressoReserva extends Model
 
     public function usuario(): BelongsTo
     {
-        return $this->belongsTo(Usuario::class);
+        return $this->belongsTo(Usuario::class, 'usuario_id');
     }
 
     public function show(): BelongsTo
     {
-        return $this->belongsTo(Show::class);
+        return $this->belongsTo(Show::class, 'show_id');
     }
 
     public function espaco(): BelongsTo
     {
-        return $this->belongsTo(Espaco::class);
+        return $this->belongsTo(Espaco::class, 'espaco_id');
     }
 
     public function pagamentos(): HasMany

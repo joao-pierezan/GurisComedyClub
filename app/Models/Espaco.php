@@ -5,11 +5,14 @@ namespace App\Models;
 use App\Enums\StatusIngresso;
 use App\Enums\TipoEspaco;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Espaco extends Model
 {
+    use HasFactory;
+
     protected $table = 'espacos';
 
     protected $fillable = [
@@ -30,7 +33,7 @@ class Espaco extends Model
 
     public function ingressosReservas(): HasMany
     {
-        return $this->hasMany(IngressoReserva::class);
+        return $this->hasMany(IngressoReserva::class, 'espaco_id');
     }
 
     /**
