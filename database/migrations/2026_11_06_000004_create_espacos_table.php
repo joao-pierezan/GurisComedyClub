@@ -11,12 +11,10 @@ return new class extends Migration
         Schema::create('espacos', function (Blueprint $table) {
             $table->id();
             $table->string('descricao', 100);
-            $table->unsignedInteger('numero');
+            $table->integer('numero');
             $table->string('tipo', 50); // MESA ou CAMAROTE
-            $table->unsignedInteger('capacidade');
+            $table->integer('capacidade');
             $table->timestamps();
-
-            $table->unique(['tipo', 'numero']);
         });
     }
 

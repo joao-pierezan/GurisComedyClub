@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('planos', function (Blueprint $table) {
             $table->id();
-            $table->string('nome', 20)->unique(); // VIP ou VIP_PLUS
+            $table->string('nome', 20); // VIP ou VIP_PLUS
             $table->decimal('valor_mensal', 12, 2);
             $table->boolean('permite_camarote')->default(false);
             $table->timestamps();

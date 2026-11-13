@@ -10,17 +10,16 @@ return new class extends Migration
     {
         Schema::create('usuarios', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('plano_id')->nullable()->constrained('planos')->restrictOnDelete();
+            $table->foreignId('plano_id')->nullable()->constrained('planos')->onDelete('set null');
             $table->string('nome', 150);
             $table->date('data_nascimento');
-            $table->string('numero_identificacao', 30)->unique();
+            $table->string('numero_identificacao', 30);
             $table->string('endereco', 255);
             $table->string('telefone', 40);
             $table->string('email', 150)->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password'); // necessário para autenticação (não consta no diagrama)
-            $table->string('tipo_perfil', 50)->default('ESPECTADOR')->index();
-            $table->string('status_mensalidade', 40)->default('INATIVO');
+            $table->string('password')->default('$2y$12$e8h1UfC4kYhP40hZiq8zIe6B/Y7h/P1l.qjK2v6B8y1V8z9j.K/W6'); // 12345678
+            $table->string('tipo_perfil', 50)->default('ESPECTADOR'); // ESPECTADOR, SOCIO, COMEDIANTE, FUNCIONARIO, ADMIN
+            $table->string('status_mensalidade', 40)->default('INATIVO'); // ATIVO, INATIVO
             $table->boolean('biometria')->default(false);
             $table->rememberToken();
             $table->timestamps();

@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Apresentacao extends Model
 {
@@ -17,12 +16,12 @@ class Apresentacao extends Model
         'comediante_id',
     ];
 
-    public function show(): BelongsTo
+    public function show()
     {
         return $this->belongsTo(Show::class, 'show_id');
     }
 
-    public function comediante(): BelongsTo
+    public function comediante()
     {
         return $this->belongsTo(Usuario::class, 'comediante_id');
     }

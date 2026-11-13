@@ -2,12 +2,8 @@
 
 namespace App\Models;
 
-use App\Enums\MetodoPagamento;
-use App\Enums\OrigemPagamento;
-use App\Enums\StatusPagamento;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Pagamento extends Model
 {
@@ -28,28 +24,17 @@ class Pagamento extends Model
         'link_nf',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'origem' => OrigemPagamento::class,
-            'metodo_pagamento' => MetodoPagamento::class,
-            'valor' => 'decimal:2',
-            'data_pagamento' => 'datetime',
-            'status' => StatusPagamento::class,
-        ];
-    }
-
-    public function usuario(): BelongsTo
+    public function usuario()
     {
         return $this->belongsTo(Usuario::class, 'usuario_id');
     }
 
-    public function ingressoReserva(): BelongsTo
+    public function ingressoReserva()
     {
         return $this->belongsTo(IngressoReserva::class, 'ingresso_reserva_id');
     }
 
-    public function plano(): BelongsTo
+    public function plano()
     {
         return $this->belongsTo(Plano::class, 'plano_id');
     }

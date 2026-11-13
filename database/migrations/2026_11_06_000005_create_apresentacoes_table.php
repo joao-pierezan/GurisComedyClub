@@ -9,11 +9,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('apresentacoes', function (Blueprint $table) {
-            $table->foreignId('show_id')->constrained('shows')->cascadeOnDelete();
-            $table->foreignId('comediante_id')->constrained('usuarios')->restrictOnDelete();
-            $table->timestamps();
-
+            $table->foreignId('show_id')->constrained('shows')->onDelete('cascade');
+            $table->foreignId('comediante_id')->constrained('usuarios')->onDelete('cascade');
             $table->primary(['show_id', 'comediante_id']);
+            $table->timestamps();
         });
     }
 

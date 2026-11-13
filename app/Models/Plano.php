@@ -2,10 +2,8 @@
 
 namespace App\Models;
 
-use App\Enums\NomePlano;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Plano extends Model
 {
@@ -19,21 +17,12 @@ class Plano extends Model
         'permite_camarote',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'nome' => NomePlano::class,
-            'valor_mensal' => 'decimal:2',
-            'permite_camarote' => 'boolean',
-        ];
-    }
-
-    public function usuarios(): HasMany
+    public function usuarios()
     {
         return $this->hasMany(Usuario::class, 'plano_id');
     }
 
-    public function pagamentos(): HasMany
+    public function pagamentos()
     {
         return $this->hasMany(Pagamento::class, 'plano_id');
     }

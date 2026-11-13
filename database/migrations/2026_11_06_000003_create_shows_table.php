@@ -12,10 +12,10 @@ return new class extends Migration
             $table->id();
             $table->string('titulo', 150);
             $table->string('tipo', 50);
-            $table->dateTime('data_hora')->index();
-            $table->unsignedInteger('limite_pessoas');
+            $table->dateTime('data_hora');
+            $table->integer('limite_pessoas');
             $table->decimal('preco_base', 12, 2);
-            $table->string('status', 40)->default('AGENDADO')->index();
+            $table->string('status', 40)->default('AGENDADO');
             $table->timestamps();
         });
     }

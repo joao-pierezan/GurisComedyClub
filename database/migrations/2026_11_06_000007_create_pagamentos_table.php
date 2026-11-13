@@ -10,19 +10,17 @@ return new class extends Migration
     {
         Schema::create('pagamentos', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('usuario_id')->constrained('usuarios')->restrictOnDelete();
-            $table->foreignId('ingresso_reserva_id')->nullable()->constrained('ingressos_reservas')->restrictOnDelete();
-            $table->foreignId('plano_id')->nullable()->constrained('planos')->restrictOnDelete();
+            $table->foreignId('usuario_id')->constrained('usuarios')->onDelete('cascade');
+            $table->foreignId('ingresso_reserva_id')->nullable()->constrained('ingressos_reservas')->onDelete('set null');
+            $table->foreignId('plano_id')->nullable()->constrained('planos')->onDelete('set null');
             $table->string('origem', 50); // INGRESSO ou MENSALIDADE
-            $table->string('metodo_pagamento', 50);
+            $table->string('metodo_pagamento', 50); // PIX, CARTAO_CREDITO, CARTAO_DEBITO, DINHEIRO
             $table->decimal('valor', 12, 2);
-            $table->dateTime('data_pagamento')->nullable()->index(); // nulo enquanto pendente
-            $table->string('status', 50)->index();
+            $table->dateTime('data_pagamento')->nullable();
+            $table->string('status', 50); // PENDENTE, PAGO, RECUSADO, REEMBOLSADO
             $table->string('numero_nf', 50)->nullable();
             $table->string('link_nf', 255)->nullable();
             $table->timestamps();
-
-            $table->index('origem');
         });
     }
 

@@ -10,11 +10,11 @@ return new class extends Migration
     {
         Schema::create('portarias', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('usuario_id')->constrained('usuarios')->restrictOnDelete();
-            $table->foreignId('ingresso_reserva_id')->nullable()->constrained('ingressos_reservas')->restrictOnDelete();
-            $table->dateTime('data_hora_acesso')->index();
+            $table->foreignId('usuario_id')->constrained('usuarios')->onDelete('cascade');
+            $table->foreignId('ingresso_reserva_id')->nullable()->constrained('ingressos_reservas')->onDelete('set null');
+            $table->dateTime('data_hora_acesso');
             $table->string('metodo_leitura', 50); // QR ou BIOMETRIA
-            $table->string('local_acesso', 50);   // PUBLICO ou CAMARIM
+            $table->string('local_acesso', 50); // PUBLICO ou CAMARIM
             $table->timestamps();
         });
     }

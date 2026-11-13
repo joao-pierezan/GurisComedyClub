@@ -2,12 +2,8 @@
 
 namespace App\Models;
 
-use App\Enums\StatusIngresso;
-use App\Enums\TipoIngresso;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class IngressoReserva extends Model
 {
@@ -27,38 +23,27 @@ class IngressoReserva extends Model
         'expira_em',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'tipo_ingresso' => TipoIngresso::class,
-            'valor' => 'decimal:2',
-            'status' => StatusIngresso::class,
-            'data_reserva' => 'datetime',
-            'expira_em' => 'datetime',
-        ];
-    }
-
-    public function usuario(): BelongsTo
+    public function usuario()
     {
         return $this->belongsTo(Usuario::class, 'usuario_id');
     }
 
-    public function show(): BelongsTo
+    public function show()
     {
         return $this->belongsTo(Show::class, 'show_id');
     }
 
-    public function espaco(): BelongsTo
+    public function espaco()
     {
         return $this->belongsTo(Espaco::class, 'espaco_id');
     }
 
-    public function pagamentos(): HasMany
+    public function pagamentos()
     {
         return $this->hasMany(Pagamento::class, 'ingresso_reserva_id');
     }
 
-    public function acessosPortaria(): HasMany
+    public function acessosPortaria()
     {
         return $this->hasMany(Portaria::class, 'ingresso_reserva_id');
     }

@@ -2,12 +2,7 @@
 
 namespace App\Models;
 
-use App\Enums\StatusMensalidade;
-use App\Enums\TipoPerfil;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -25,7 +20,6 @@ class Usuario extends Authenticatable
         'endereco',
         'telefone',
         'email',
-        'email_verified_at',
         'password',
         'tipo_perfil',
         'status_mensalidade',
@@ -37,44 +31,28 @@ class Usuario extends Authenticatable
         'remember_token',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'data_nascimento' => 'date',
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-            'tipo_perfil' => TipoPerfil::class,
-            'status_mensalidade' => StatusMensalidade::class,
-            'biometria' => 'boolean',
-        ];
-    }
-
-    public function plano(): BelongsTo
+    public function plano()
     {
         return $this->belongsTo(Plano::class, 'plano_id');
     }
 
-    public function ingressosReservas(): HasMany
+    public function ingressosReservas()
     {
         return $this->hasMany(IngressoReserva::class, 'usuario_id');
     }
 
-    public function pagamentos(): HasMany
+    public function pagamentos()
     {
         return $this->hasMany(Pagamento::class, 'usuario_id');
     }
 
-    public function acessosPortaria(): HasMany
+    public function acessosPortaria()
     {
         return $this->hasMany(Portaria::class, 'usuario_id');
     }
 
-    /**
-     * Shows em que o usuário (perfil COMEDIANTE) se apresenta.
-     */
-    public function apresentacoes(): BelongsToMany
+    public function shows()
     {
-        return $this->belongsToMany(Show::class, 'apresentacoes', 'comediante_id', 'show_id')
-            ->withTimestamps();
+        return $this->belongsToMany(Show::class, 'apresentacoes', 'comediante_id', 'show_id');
     }
 }

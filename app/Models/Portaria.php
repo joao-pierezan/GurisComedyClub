@@ -2,11 +2,8 @@
 
 namespace App\Models;
 
-use App\Enums\LocalAcesso;
-use App\Enums\MetodoLeitura;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Portaria extends Model
 {
@@ -22,21 +19,12 @@ class Portaria extends Model
         'local_acesso',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'data_hora_acesso' => 'datetime',
-            'metodo_leitura' => MetodoLeitura::class,
-            'local_acesso' => LocalAcesso::class,
-        ];
-    }
-
-    public function usuario(): BelongsTo
+    public function usuario()
     {
         return $this->belongsTo(Usuario::class, 'usuario_id');
     }
 
-    public function ingressoReserva(): BelongsTo
+    public function ingressoReserva()
     {
         return $this->belongsTo(IngressoReserva::class, 'ingresso_reserva_id');
     }
