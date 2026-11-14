@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="pt-BR" data-bs-theme="dark">
+@extends('main')
+@section('conteudo')
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,25 +23,6 @@
 </head>
 <body>
 
-    <nav class="navbar navbar-expand-lg border-bottom sticky-top">
-        <div class="container">
-            <a class="navbar-brand fw-bold text-uppercase" href="{{ route('home') }}">Guris Comedy Club</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
-            <div class="collapse navbar-collapse justify-content-end" id="nav">
-                <ul class="navbar-nav gap-1 small">
-                    <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Início</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ url('/shows') }}">Shows</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ url('/apresentacoes') }}">Apresentações</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ url('/ingressos') }}">Ingressos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('espacos.index') }}">Espaços</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ url('/planos') }}">Planos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ url('/usuarios') }}">Usuários</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="{{ route('pagamentos.index') }}">Pagamentos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ url('/portarias') }}">Portaria</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
 
     <main class="container my-5 flex-grow-1">
         <div class="d-flex justify-content-between align-items-center mb-4">
@@ -181,3 +162,4 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+@stop
