@@ -5,6 +5,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PagamentoController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PortariaController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -39,3 +40,12 @@ Route::post(
     '/usuario/search',
     [UsuarioController::class, 'search']
 )->name('usuario.search');
+
+
+Route::get('/portarias', [PortariaController::class, 'index'])->name('portaria.index'); // ou use o nome da rota que preferir
+Route::get('/portarias/novo', [PortariaController::class, 'create'])->name('portaria.create');
+Route::post('/portarias', [PortariaController::class, 'store'])->name('portaria.store');
+Route::post('/portarias/pesquisar', [PortariaController::class, 'search'])->name('portaria.search');
+Route::get('/portarias/{id}/editar', [PortariaController::class, 'edit'])->name('portaria.edit');
+Route::put('/portarias/{id}', [PortariaController::class, 'update'])->name('portaria.update');
+Route::delete('/portarias/{id}', [PortariaController::class, 'destroy'])->name('portaria.destroy');
