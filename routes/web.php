@@ -6,10 +6,28 @@ use App\Http\Controllers\PagamentoController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PortariaController;
+use App\Http\Controllers\LoginController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::resource('espacos', EspacoController::class)->except(['show']);
+// Authentication routes
+Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [LoginController::class, 'login']);
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+Route::middleware(['auth'])->group(function () {
+    Route::resource('espacos', EspacoController::class)->except(['show']);
+    Route::resource('pagamentos', PagamentoController::class)->except(['show']);
+    Route::resource('usuario', UsuarioController::class);
+    Route::get('/portarias', [PortariaController::class, 'index'])->name('portaria.index');
+    Route::get('/portarias/novo', [PortariaController::class, 'create'])->name('portaria.create');
+    Route::post('/portarias', [PortariaController::class, 'store'])->name('portaria.store');
+    Route::post('/portarias/pesquisar', [PortariaController::class, 'search'])->name('portaria.search');
+    Route::get('/portarias/{id}/editar', [PortariaController::class, 'edit'])->name('portaria.edit');
+    Route::put('/portarias/{id}', [PortariaController::class, 'update'])->name('portaria.update');
+    Route::delete('/portarias/{id}', [PortariaController::class, 'destroy'])->name('portaria.destroy');
+});
+    Route::resource('espacos', EspacoController::class)->except(['show']);
 Route::resource('pagamentos', PagamentoController::class)->except(['show']);
 
 /*

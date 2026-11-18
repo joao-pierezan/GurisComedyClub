@@ -37,6 +37,10 @@
                     <li class="nav-item"><a class="nav-link" href="{{ route('pagamentos.index') }}">Pagamentos</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('/portarias') }}">Portaria</a></li>
                 </ul>
+                <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Sair</button>
+                </form>
             </div>
         </div>
     </nav>
