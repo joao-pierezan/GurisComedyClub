@@ -7,6 +7,8 @@ use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PortariaController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\PlanoController;
+use App\Http\Controllers\ApresentacaoController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -67,3 +69,26 @@ Route::post('/portarias/pesquisar', [PortariaController::class, 'search'])->name
 Route::get('/portarias/{id}/editar', [PortariaController::class, 'edit'])->name('portaria.edit');
 Route::put('/portarias/{id}', [PortariaController::class, 'update'])->name('portaria.update');
 Route::delete('/portarias/{id}', [PortariaController::class, 'destroy'])->name('portaria.destroy');
+
+// ===================== PLANOS VIP E APRESENTAÇÕES =====================
+// Só acessa quem está logado (middleware auth)
+Route::middleware(['auth'])->group(function () {
+
+    // CRUD de Planos
+    Route::get('/planos', [PlanoController::class, 'index'])->name('planos.index');
+    Route::get('/planos/novo', [PlanoController::class, 'create'])->name('planos.create');
+    Route::post('/planos', [PlanoController::class, 'store'])->name('planos.store');
+    Route::post('/planos/pesquisar', [PlanoController::class, 'search'])->name('planos.search');
+    Route::get('/planos/{id}/editar', [PlanoController::class, 'edit'])->name('planos.edit');
+    Route::put('/planos/{id}', [PlanoController::class, 'update'])->name('planos.update');
+    Route::delete('/planos/{id}', [PlanoController::class, 'destroy'])->name('planos.destroy');
+
+    // CRUD de Apresentações
+    Route::get('/apresentacoes', [ApresentacaoController::class, 'index'])->name('apresentacoes.index');
+    Route::get('/apresentacoes/nova', [ApresentacaoController::class, 'create'])->name('apresentacoes.create');
+    Route::post('/apresentacoes', [ApresentacaoController::class, 'store'])->name('apresentacoes.store');
+    Route::post('/apresentacoes/pesquisar', [ApresentacaoController::class, 'search'])->name('apresentacoes.search');
+    Route::get('/apresentacoes/{id}/editar', [ApresentacaoController::class, 'edit'])->name('apresentacoes.edit');
+    Route::put('/apresentacoes/{id}', [ApresentacaoController::class, 'update'])->name('apresentacoes.update');
+    Route::delete('/apresentacoes/{id}', [ApresentacaoController::class, 'destroy'])->name('apresentacoes.destroy');
+});
