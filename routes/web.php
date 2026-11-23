@@ -7,6 +7,7 @@ use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PortariaController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\RegisterController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -14,6 +15,14 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login']);
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+// Cadastro público (somente para visitantes; usuário logado não precisa se cadastrar)
+Route::middleware('guest')->group(function () {
+    Route::get('/cadastro', [RegisterController::class, 'create'])->name('register');
+    Route::post('/cadastro', [RegisterController::class, 'store'])
+        ->middleware('throttle:10,1')
+        ->name('register.store');
+});
 
 Route::middleware(['auth'])->group(function () {
     Route::resource('espacos', EspacoController::class)->except(['show']);
@@ -30,7 +39,7 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('espacos', EspacoController::class)->except(['show']);
 Route::resource('pagamentos', PagamentoController::class)->except(['show']);
 
-/*
+
 Route::get('/usuario', [UsuarioController::class, 'index']);
 Route::get('/usuario/create', [UsuarioController::class, 'create']);
 Route::post(
@@ -50,7 +59,7 @@ Route::delete(
     '/usuario/{id}',
     [UsuarioController::class, 'destroy']
 )->name('usuario.destroy');
-*/
+
 
 Route::resource('usuario', UsuarioController::class);
 
