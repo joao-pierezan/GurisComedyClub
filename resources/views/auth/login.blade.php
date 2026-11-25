@@ -24,6 +24,10 @@
                 <h3 class="navbar-brand fw-bold text-uppercase fs-3">Guris Comedy Club</h3>
             </div>
 
+            @if(session('success'))
+                <div class="alert alert-success py-2 small">{{ session('success') }}</div>
+            @endif
+
             @if($errors->any())
                 <div class="alert alert-danger py-2 small">
                     <ul class="mb-0 ps-3">
@@ -46,6 +50,10 @@
                 </div>
                 <button type="submit" class="btn btn-ouro w-100 py-2">Entrar</button>
             </form>
+
+            <p class="text-center text-secondary small mt-3 mb-0">
+                Ainda não tem conta? <a href="{{ route('register') }}" style="color: var(--ouro);">Cadastre-se</a>
+            </p>
         </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
