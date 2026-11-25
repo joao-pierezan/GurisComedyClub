@@ -12,9 +12,11 @@ class PlanoFactory extends Factory
     public function definition(): array
     {
         return [
-            'nome' => fake()->randomElement(['VIP', 'VIP_PLUS']),
-            'valor_mensal' => fake()->randomElement([49.90, 89.90]),
+            'nome' => 'VIP_' . strtoupper(fake()->unique()->word()),
+            'descricao' => "Entrada prioritária\n" . fake()->sentence(),
+            'valor_mensal' => fake()->randomElement([49.90, 89.90, 149.90]),
             'permite_camarote' => fake()->boolean(),
+            'imagem' => null,
         ];
     }
 }
