@@ -1,0 +1,12 @@
+Imagens usadas pelos seeders (PlanoSeeder e ApresentacaoSeeder).
+Fotos do Unsplash (https://unsplash.com), licença Unsplash: uso gratuito, inclusive sem atribuição.
+
+planos/vip.jpg                 https://unsplash.com/photos/1514933651103-005eec06c04b
+planos/vip_plus.jpg            https://unsplash.com/photos/1585699324551-f6c309eedeca
+planos/vip_black.jpg           https://unsplash.com/photos/1572116469696-31de0f17cc34
+apresentacoes/padilha.jpg      https://unsplash.com/photos/1516280440614-37939bbacd81
+apresentacoes/ventura.jpg      https://unsplash.com/photos/1527224857830-43a7acc85260
+apresentacoes/bruna.jpg        https://unsplash.com/photos/1503095396549-807759245b35
+apresentacoes/gala.jpg         https://unsplash.com/photos/1511671782779-c97d3d27a1d4
+apresentacoes/improviso.jpg    https://unsplash.com/photos/1507676184212-d03ab07a01bf
+apresentacoes/open_mic.jpg     https://unsplash.com/photos/1508700115892-45ecd05ae2ad
