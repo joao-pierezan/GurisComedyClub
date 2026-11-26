@@ -28,9 +28,9 @@
             <div class="collapse navbar-collapse justify-content-end" id="nav">
                 <ul class="navbar-nav gap-1 small">
                     <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Início</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ url('/shows') }}">Shows</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('shows.index') }}">Shows</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('/apresentacoes') }}">Apresentações</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ url('/ingressos') }}">Ingressos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('ingressos.index') }}">Ingressos</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('espacos.index') }}">Espaços</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('/planos') }}">Planos</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('/usuario') }}">Usuário</a></li>
