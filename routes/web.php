@@ -1,18 +1,17 @@
 <?php
 
-use App\Http\Controllers\ApresentacaoController;
 use App\Http\Controllers\EspacoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IngressoReservaController;
-use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PagamentoController;
-use App\Http\Controllers\PlanoController;
-use App\Http\Controllers\PortariaController;
-use App\Http\Controllers\RegisterController;
-use App\Http\Controllers\IngressoReservaController;
 use App\Http\Controllers\ShowController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PortariaController;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\PlanoController;
+use App\Http\Controllers\ApresentacaoController;
+use App\Http\Controllers\RegisterController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -30,26 +29,10 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth'])->group(function () {
+    Route::resource('shows', ShowController::class)->except(['show']);
+    Route::resource('ingressos', IngressoReservaController::class)->except(['show']);
     Route::resource('espacos', EspacoController::class)->except(['show']);
-    Route::resource('shows', ShowController::class);
-    Route::patch('/shows/{show}/comediante-data', [ShowController::class, 'editarComedianteEData'])
-        ->name('shows.editarComedianteData');
-    Route::get('/ingressos/relatorios', [IngressoReservaController::class, 'relatorios'])
-        ->name('ingressos.relatorios');
-    Route::post('/ingressos/emitir-vip', [IngressoReservaController::class, 'emitirVip'])
-        ->name('ingressos.emitirVip');
-    Route::patch('/ingressos/{ingresso}/reservar-mesa', [IngressoReservaController::class, 'reservarMesa'])
-        ->name('ingressos.reservarMesa');
-    Route::patch('/ingressos/{ingresso}/cancelar-trocar', [IngressoReservaController::class, 'cancelarTrocar'])
-        ->name('ingressos.cancelarTrocar');
-    Route::post('/ingressos/{ingresso}/gerar-qr', [IngressoReservaController::class, 'gerarQr'])
-        ->name('ingressos.gerarQr');
-    Route::resource('ingressos', IngressoReservaController::class)->parameters(['ingressos' => 'ingresso']);
-    Route::get('/pagamentos/relatorio', [PagamentoController::class, 'gerarRelatorioVendas'])
-        ->name('pagamentos.relatorio');
-    Route::post('/pagamentos/{pagamento}/reembolso', [PagamentoController::class, 'processarReembolso'])
-        ->name('pagamentos.reembolso');
-    Route::resource('pagamentos', PagamentoController::class);
+    Route::resource('pagamentos', PagamentoController::class)->except(['show']);
     Route::resource('usuario', UsuarioController::class);
     Route::get('/portarias', [PortariaController::class, 'index'])->name('portaria.index');
     Route::get('/portarias/novo', [PortariaController::class, 'create'])->name('portaria.create');
@@ -59,7 +42,9 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/portarias/{id}', [PortariaController::class, 'update'])->name('portaria.update');
     Route::delete('/portarias/{id}', [PortariaController::class, 'destroy'])->name('portaria.destroy');
 });
-Route::resource('espacos', EspacoController::class)->except(['show']);
+    Route::resource('espacos', EspacoController::class)->except(['show']);
+Route::resource('pagamentos', PagamentoController::class)->except(['show']);
+
 
 Route::get('/usuario', [UsuarioController::class, 'index']);
 Route::get('/usuario/create', [UsuarioController::class, 'create']);
@@ -81,12 +66,14 @@ Route::delete(
     [UsuarioController::class, 'destroy']
 )->name('usuario.destroy');
 
+
 Route::resource('usuario', UsuarioController::class);
 
 Route::post(
     '/usuario/search',
     [UsuarioController::class, 'search']
 )->name('usuario.search');
+
 
 Route::get('/portarias', [PortariaController::class, 'index'])->name('portaria.index'); // ou use o nome da rota que preferir
 Route::get('/portarias/novo', [PortariaController::class, 'create'])->name('portaria.create');
