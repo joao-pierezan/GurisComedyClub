@@ -18,6 +18,10 @@ class IngressoReservaController extends Controller
     {
         $query = IngressoReserva::with(['usuario', 'show', 'espaco']);
 
+        if (strtoupper((string) $request->user()->tipo_perfil) === 'ESPECTADOR') {
+            $query->where('usuario_id', $request->user()->id);
+        }
+
         if ($request->filled('busca')) {
             $busca = $request->busca;
             $query->where(function ($q) use ($busca) {
@@ -50,6 +54,9 @@ class IngressoReservaController extends Controller
     public function store(Request $request)
     {
         $dados = $this->validateRequest($request);
+        if (strtoupper((string) $request->user()->tipo_perfil) === 'ESPECTADOR') {
+            $dados['usuario_id'] = $request->user()->id;
+        }
         if (empty($dados['qr_code'])) {
             $dados['qr_code'] = (string) Str::uuid();
         }

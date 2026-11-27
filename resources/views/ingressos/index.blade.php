@@ -6,7 +6,9 @@
             <h1 class="h3 secao-titulo mb-1">Ingressos e Reservas</h1>
             <p class="small text-secondary mb-0">Controle de ingressos emitidos e reservas de mesas/camarotes.</p>
         </div>
-        <a href="{{ route('ingressos.create') }}" class="btn btn-ouro">+ Novo Ingresso</a>
+        @if(strtoupper(auth()->user()->tipo_perfil ?? '') === 'ADMIN')
+            <a href="{{ route('ingressos.create') }}" class="btn btn-ouro">+ Novo Ingresso</a>
+        @endif
     </div>
 
     @if(session('sucesso'))

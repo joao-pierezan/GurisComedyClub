@@ -6,7 +6,9 @@
             <h1 class="h3 secao-titulo mb-1">Shows</h1>
             <p class="small text-secondary mb-0">Gerencie a programação de shows do Guris Comedy Club.</p>
         </div>
-        <a href="{{ route('shows.create') }}" class="btn btn-ouro">+ Novo Show</a>
+        @if(strtoupper(auth()->user()->tipo_perfil ?? '') === 'ADMIN')
+            <a href="{{ route('shows.create') }}" class="btn btn-ouro">+ Novo Show</a>
+        @endif
     </div>
 
     @if(session('sucesso'))
