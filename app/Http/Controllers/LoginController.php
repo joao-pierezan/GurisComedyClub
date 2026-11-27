@@ -20,9 +20,13 @@ class LoginController extends Controller
             'password' => ['required'],
         ]);
 
-        if (Auth::attempt($credenciais)) {
-            $request->session()->regenerate();
-            return redirect()->intended(route('home'));
+        try {
+            if (Auth::attempt($credenciais)) {
+                $request->session()->regenerate();
+                return redirect()->intended(route('home'));
+            }
+        } catch (\RuntimeException) {
+            // Senha armazenada no banco não está em formato Bcrypt válido
         }
 
         return back()->withErrors([

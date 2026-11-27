@@ -120,7 +120,7 @@
 
         <div class="d-flex gap-2">
             <button type="submit" class="btn btn-ouro px-4">Salvar</button>
-            <a href="{{ url('usuarios') }}" class="btn btn-outline-secondary text-light">Voltar</a>
+            <a href="{{ route('usuario.index') }}" class="btn btn-outline-secondary text-light">Voltar</a>
         </div>
     </form>
 </div>
