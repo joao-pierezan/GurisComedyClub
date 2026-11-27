@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\IngressoReserva;
 use App\Models\Portaria;
 use App\Models\Usuario;
 use Illuminate\Http\Request;
@@ -10,8 +11,7 @@ class PortariaController extends Controller
 {
     public function index(){
 
-        $dados = Usuario::all();
-
+        $dados = Portaria::with(['usuario', 'ingressoReserva'])->get();
 
         return view('portaria.list')->with(['dados' => $dados]);
 
@@ -19,10 +19,11 @@ class PortariaController extends Controller
 
     public function create()
     {
-        $usuarios = Usuario::all(); 
-        $ingressosReservas = IngressoReserva::all();    
+        $data = new Portaria();
+        $usuarios = Usuario::all();
+        $ingressosReservas = IngressoReserva::all();
 
-        return view('portaria.form',compact('data', 'usuarios', 'ingressosReservas'));
+        return view('portaria.form', compact('data', 'usuarios', 'ingressosReservas'));
     }
 
     public function store(Request $request){
@@ -31,7 +32,7 @@ class PortariaController extends Controller
 
         Portaria::create($request->all());
 
-        return redirect('portaria')->with('success', 'Registro Salvo com sucesso!');
+        return redirect()->route('portaria.index')->with('success', 'Registro Salvo com sucesso!');
     }
 
    public function validateForm(Request $request)
@@ -55,8 +56,10 @@ class PortariaController extends Controller
     public function edit($id){
 
        $data = Portaria::findOrFail($id);
+        $usuarios = Usuario::all();
+        $ingressosReservas = IngressoReserva::all();
 
-        return view('portaria.form', compact('data'));
+        return view('portaria.form', compact('data', 'usuarios', 'ingressosReservas'));
     }
     public function update(Request $request, $id)
     {
@@ -64,25 +67,28 @@ class PortariaController extends Controller
 
         Portaria::findOrFail($id)->update($request->all());
 
-        return redirect('portaria')->with('success', 'Registro Atualizado com sucesso!');
+        return redirect()->route('portaria.index')->with('success', 'Registro Atualizado com sucesso!');
     }
 
      public function destroy($id)
     {
         Portaria::destroy($id);
 
-        return redirect('portaria')->with('success', 'Entrada removida com sucesso');}
+        return redirect()->route('portaria.index')->with('success', 'Entrada removida com sucesso');}
 
     public function search(Request $request)
     {
+        // Só aceita pesquisar pelas colunas que aparecem no select da tela
+        $tipo = in_array($request->tipo, ['metodo_leitura', 'local_acesso', 'data_hora_acesso'])
+            ? $request->tipo
+            : 'metodo_leitura';
+
         if (! empty($request->valor)) {
-            $dados = Portaria::where(
-                $request->tipo,
-                'like',
-                "%$request->valor%"
-            )->get();
+            $dados = Portaria::with(['usuario', 'ingressoReserva'])
+                ->where($tipo, 'like', "%$request->valor%")
+                ->get();
         } else {
-            $dados = Portaria::all();
+            $dados = Portaria::with(['usuario', 'ingressoReserva'])->get();
         }
 
         return view('portaria.list', compact('dados'));

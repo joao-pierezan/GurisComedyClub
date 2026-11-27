@@ -10,9 +10,9 @@
     <a href="{{ route('portaria.create') }}" class="btn btn-ouro">+ Nova Entrada</a>
 </div>
 
-@if(session('sucesso'))
+@if(session('success'))
     <div class="alert alert-success alert-dismissible fade show" role="alert">
-        {{ session('sucesso') }}
+        {{ session('success') }}
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
 @endif
@@ -34,7 +34,7 @@
         <div class="col-md-3 d-flex gap-2">
             <button type="submit" class="btn btn-ouro w-100">Buscar</button>
             @if(request('valor') || request('tipo'))
-                <a href="{{ route('portarias') }}" class="btn btn-outline-secondary text-light">Limpar</a>
+                <a href="{{ route('portaria.index') }}" class="btn btn-outline-secondary text-light">Limpar</a>
             @endif
         </div>
     </form>
