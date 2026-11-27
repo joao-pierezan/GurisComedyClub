@@ -68,12 +68,16 @@
                                 </span>
                             </td>
                             <td class="text-end">
-                                <a href="{{ route('shows.edit', $show) }}" class="btn btn-outline-warning btn-sm">Editar</a>
-                                <form action="{{ route('shows.destroy', $show) }}" method="POST" class="d-inline" onsubmit="return confirm('Tem certeza que deseja excluir este show?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-outline-danger btn-sm">Excluir</button>
-                                </form>
+                                @if(strtoupper(auth()->user()->tipo_perfil ?? '') === 'ADMIN')
+                                    <a href="{{ route('shows.edit', $show) }}" class="btn btn-outline-warning btn-sm">Editar</a>
+                                    <form action="{{ route('shows.destroy', $show) }}" method="POST" class="d-inline" onsubmit="return confirm('Tem certeza que deseja excluir este show?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">Excluir</button>
+                                    </form>
+                                @else
+                                    <span class="text-secondary small">—</span>
+                                @endif
                             </td>
                         </tr>
                     @empty

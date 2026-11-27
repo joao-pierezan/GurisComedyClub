@@ -92,12 +92,16 @@
                                 {{ \Carbon\Carbon::parse($ingresso->data_reserva)->format('d/m/Y H:i') }}
                             </td>
                             <td class="text-end">
-                                <a href="{{ route('ingressos.edit', $ingresso) }}" class="btn btn-outline-warning btn-sm">Editar</a>
-                                <form action="{{ route('ingressos.destroy', $ingresso) }}" method="POST" class="d-inline" onsubmit="return confirm('Tem certeza que deseja excluir este ingresso?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-outline-danger btn-sm">Excluir</button>
-                                </form>
+                                @if(strtoupper(auth()->user()->tipo_perfil ?? '') === 'ADMIN')
+                                    <a href="{{ route('ingressos.edit', $ingresso) }}" class="btn btn-outline-warning btn-sm">Editar</a>
+                                    <form action="{{ route('ingressos.destroy', $ingresso) }}" method="POST" class="d-inline" onsubmit="return confirm('Tem certeza que deseja excluir este ingresso?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">Excluir</button>
+                                    </form>
+                                @else
+                                    <span class="text-secondary small">—</span>
+                                @endif
                             </td>
                         </tr>
                     @empty

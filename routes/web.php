@@ -13,7 +13,7 @@ use App\Http\Controllers\PlanoController;
 use App\Http\Controllers\ApresentacaoController;
 use App\Http\Controllers\RegisterController;
 
-Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/', [HomeController::class, 'index'])->middleware('auth')->name('home');
 
 // Authentication routes
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
@@ -29,22 +29,26 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth'])->group(function () {
-    Route::resource('shows', ShowController::class)->except(['show']);
-    Route::resource('ingressos', IngressoReservaController::class)->except(['show']);
+    Route::resource('shows', ShowController::class)->only(['index', 'create', 'store']);
+    Route::resource('ingressos', IngressoReservaController::class)->only(['index', 'create', 'store']);
 
     Route::middleware(['perfil:ADMIN,FUNCIONARIO'])->group(function () {
-        Route::resource('espacos', EspacoController::class)->except(['show']);
-        Route::resource('pagamentos', PagamentoController::class)->except(['show']);
+        Route::resource('espacos', EspacoController::class)->only(['index', 'create', 'store']);
+        Route::resource('pagamentos', PagamentoController::class)->only(['index', 'create', 'store']);
         Route::get('/portarias', [PortariaController::class, 'index'])->name('portaria.index');
         Route::get('/portarias/novo', [PortariaController::class, 'create'])->name('portaria.create');
         Route::post('/portarias', [PortariaController::class, 'store'])->name('portaria.store');
         Route::post('/portarias/pesquisar', [PortariaController::class, 'search'])->name('portaria.search');
-        Route::get('/portarias/{id}/editar', [PortariaController::class, 'edit'])->name('portaria.edit');
-        Route::put('/portarias/{id}', [PortariaController::class, 'update'])->name('portaria.update');
-        Route::delete('/portarias/{id}', [PortariaController::class, 'destroy'])->name('portaria.destroy');
     });
 
     Route::middleware(['perfil:ADMIN'])->group(function () {
+        Route::resource('shows', ShowController::class)->only(['edit', 'update', 'destroy']);
+        Route::resource('ingressos', IngressoReservaController::class)->only(['edit', 'update', 'destroy']);
+        Route::resource('espacos', EspacoController::class)->only(['edit', 'update', 'destroy']);
+        Route::resource('pagamentos', PagamentoController::class)->only(['edit', 'update', 'destroy']);
+        Route::get('/portarias/{id}/editar', [PortariaController::class, 'edit'])->name('portaria.edit');
+        Route::put('/portarias/{id}', [PortariaController::class, 'update'])->name('portaria.update');
+        Route::delete('/portarias/{id}', [PortariaController::class, 'destroy'])->name('portaria.destroy');
         Route::resource('usuario', UsuarioController::class);
         Route::post('/usuario/search', [UsuarioController::class, 'search'])->name('usuario.search');
     });
@@ -65,12 +69,15 @@ Route::middleware(['auth'])->group(function () {
         Route::delete('/planos/{id}', [PlanoController::class, 'destroy'])->name('planos.destroy');
     });
 
-    // CRUD de Apresentações (ADMIN, FUNCIONARIO, COMEDIANTE)
+    // CRUD de Apresentações (ADMIN, FUNCIONARIO, COMEDIANTE para listar/criar; apenas ADMIN edita/exclui)
     Route::middleware(['perfil:ADMIN,FUNCIONARIO,COMEDIANTE'])->group(function () {
         Route::get('/apresentacoes', [ApresentacaoController::class, 'index'])->name('apresentacoes.index');
         Route::get('/apresentacoes/nova', [ApresentacaoController::class, 'create'])->name('apresentacoes.create');
         Route::post('/apresentacoes', [ApresentacaoController::class, 'store'])->name('apresentacoes.store');
         Route::post('/apresentacoes/pesquisar', [ApresentacaoController::class, 'search'])->name('apresentacoes.search');
+    });
+
+    Route::middleware(['perfil:ADMIN'])->group(function () {
         Route::get('/apresentacoes/{id}/editar', [ApresentacaoController::class, 'edit'])->name('apresentacoes.edit');
         Route::put('/apresentacoes/{id}', [ApresentacaoController::class, 'update'])->name('apresentacoes.update');
         Route::delete('/apresentacoes/{id}', [ApresentacaoController::class, 'destroy'])->name('apresentacoes.destroy');
