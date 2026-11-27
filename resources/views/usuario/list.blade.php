@@ -31,6 +31,7 @@
                 <option value="email" {{ request('tipo') == 'email' ? 'selected' : '' }}>Email</option>
                 <option value="tipo_perfil" {{ request('tipo') == 'tipo_perfil' ? 'selected' : '' }}>Tipo Perfil</option>
                 <option value="status_mensalidade" {{ request('tipo') == 'status_mensalidade' ? 'selected' : '' }}>Status Mensalidade</option>
+                <option value="tipo_mensalidade" {{ request('tipo') == 'tipo_mensalidade' ? 'selected' : '' }}>Tipo Mensalidade</option>
                 <option value="biometria" {{ request('tipo') == 'biometria' ? 'selected' : '' }}>Biometria</option>
             </select>
         </div>
@@ -61,6 +62,7 @@
                     <th scope="col">Email</th>
                     <th scope="col">Perfil</th>
                     <th scope="col">Mensalidade</th>
+                    <th scope="col">Tipo Mens.</th>
                     <th scope="col">Biometria</th>
                     <th scope="col" class="text-end">Ações</th>
                 </tr>
@@ -85,6 +87,7 @@
                                 {{ $item->status_mensalidade ?? 'N/A' }}
                             </span>
                         </td>
+                        <td class="text-secondary">{{ \App\Enums\TipoMensalidade::tryFrom((string) $item->tipo_mensalidade)?->label() ?? '—' }}</td>
                         <td class="text-secondary">{{ $item->biometria }}</td>
                         <td class="text-end">
                             <div class="d-flex justify-content-end gap-1">
@@ -99,7 +102,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="11" class="text-center text-secondary py-4">Nenhum usuário encontrado.</td>
+                        <td colspan="12" class="text-center text-secondary py-4">Nenhum usuário encontrado.</td>
                     </tr>
                 @endforelse
             </tbody>

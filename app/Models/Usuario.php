@@ -23,6 +23,7 @@ class Usuario extends Authenticatable
         'password',
         'tipo_perfil',
         'status_mensalidade',
+        'tipo_mensalidade',
         'biometria',
     ];
 
