@@ -41,12 +41,16 @@
                     <li class="nav-item"><a class="nav-link" href="{{ url('/shows') }}">Shows</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('/apresentacoes') }}">Apresentações</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('/ingressos') }}">Ingressos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ url('/espacos') }}">Espaços</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('espacos.index') }}">Espaços</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('/planos') }}">Planos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ url('/usuarios') }}">Usuários</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ url('/pagamentos') }}">Pagamentos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url('/usuario') }}">Usuário</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('pagamentos.index') }}">Pagamentos</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('/portarias') }}">Portaria</a></li>
                 </ul>
+                <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Sair</button>
+                </form>
             </div>
         </div>
     </nav>
