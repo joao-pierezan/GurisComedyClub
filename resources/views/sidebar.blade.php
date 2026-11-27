@@ -26,16 +26,23 @@
             <a class="navbar-brand fw-bold text-uppercase" href="{{ route('home') }}">Guris Comedy Club</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse justify-content-end" id="nav">
+                @php($perfil = strtoupper(auth()->user()->tipo_perfil ?? ''))
                 <ul class="navbar-nav gap-1 small">
                     <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Início</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('/shows') }}">Shows</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ url('/apresentacoes') }}">Apresentações</a></li>
+                    @if(in_array($perfil, ['ADMIN', 'FUNCIONARIO', 'COMEDIANTE']))
+                        <li class="nav-item"><a class="nav-link" href="{{ url('/apresentacoes') }}">Apresentações</a></li>
+                    @endif
                     <li class="nav-item"><a class="nav-link" href="{{ url('/ingressos') }}">Ingressos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('espacos.index') }}">Espaços</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ url('/planos') }}">Planos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ url('/usuario') }}">Usuário</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('pagamentos.index') }}">Pagamentos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ url('/portarias') }}">Portaria</a></li>
+                    @if(in_array($perfil, ['ADMIN', 'FUNCIONARIO']))
+                        <li class="nav-item"><a class="nav-link" href="{{ route('espacos.index') }}">Espaços</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('pagamentos.index') }}">Pagamentos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url('/portarias') }}">Portaria</a></li>
+                    @endif
+                    @if($perfil === 'ADMIN')
+                        <li class="nav-item"><a class="nav-link" href="{{ url('/planos') }}">Planos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url('/usuario') }}">Usuário</a></li>
+                    @endif
                 </ul>
                 <form action="{{ route('logout') }}" method="POST" class="d-inline">
                     @csrf

@@ -31,6 +31,13 @@ class Usuario extends Authenticatable
         'remember_token',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'password' => 'hashed',
+        ];
+    }
+
     public function plano()
     {
         return $this->belongsTo(Plano::class, 'plano_id');

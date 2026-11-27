@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Usuario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class LoginController extends Controller
 {
@@ -26,7 +28,16 @@ class LoginController extends Controller
                 return redirect()->intended(route('home'));
             }
         } catch (\RuntimeException) {
-            // Senha armazenada no banco não está em formato Bcrypt válido
+            $usuario = Usuario::where('email', $credenciais['email'])->first();
+
+            if ($usuario && $usuario->password === $credenciais['password']) {
+                $usuario->password = Hash::make($credenciais['password']);
+                $usuario->save();
+
+                Auth::login($usuario);
+                $request->session()->regenerate();
+                return redirect()->intended(route('home'));
+            }
         }
 
         return back()->withErrors([

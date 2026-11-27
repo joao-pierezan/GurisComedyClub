@@ -31,77 +31,48 @@ Route::middleware('guest')->group(function () {
 Route::middleware(['auth'])->group(function () {
     Route::resource('shows', ShowController::class)->except(['show']);
     Route::resource('ingressos', IngressoReservaController::class)->except(['show']);
-    Route::resource('espacos', EspacoController::class)->except(['show']);
-    Route::resource('pagamentos', PagamentoController::class)->except(['show']);
-    Route::resource('usuario', UsuarioController::class);
-    Route::get('/portarias', [PortariaController::class, 'index'])->name('portaria.index');
-    Route::get('/portarias/novo', [PortariaController::class, 'create'])->name('portaria.create');
-    Route::post('/portarias', [PortariaController::class, 'store'])->name('portaria.store');
-    Route::post('/portarias/pesquisar', [PortariaController::class, 'search'])->name('portaria.search');
-    Route::get('/portarias/{id}/editar', [PortariaController::class, 'edit'])->name('portaria.edit');
-    Route::put('/portarias/{id}', [PortariaController::class, 'update'])->name('portaria.update');
-    Route::delete('/portarias/{id}', [PortariaController::class, 'destroy'])->name('portaria.destroy');
+
+    Route::middleware(['perfil:ADMIN,FUNCIONARIO'])->group(function () {
+        Route::resource('espacos', EspacoController::class)->except(['show']);
+        Route::resource('pagamentos', PagamentoController::class)->except(['show']);
+        Route::get('/portarias', [PortariaController::class, 'index'])->name('portaria.index');
+        Route::get('/portarias/novo', [PortariaController::class, 'create'])->name('portaria.create');
+        Route::post('/portarias', [PortariaController::class, 'store'])->name('portaria.store');
+        Route::post('/portarias/pesquisar', [PortariaController::class, 'search'])->name('portaria.search');
+        Route::get('/portarias/{id}/editar', [PortariaController::class, 'edit'])->name('portaria.edit');
+        Route::put('/portarias/{id}', [PortariaController::class, 'update'])->name('portaria.update');
+        Route::delete('/portarias/{id}', [PortariaController::class, 'destroy'])->name('portaria.destroy');
+    });
+
+    Route::middleware(['perfil:ADMIN'])->group(function () {
+        Route::resource('usuario', UsuarioController::class);
+        Route::post('/usuario/search', [UsuarioController::class, 'search'])->name('usuario.search');
+    });
 });
-    Route::resource('espacos', EspacoController::class)->except(['show']);
-Route::resource('pagamentos', PagamentoController::class)->except(['show']);
-
-
-Route::get('/usuario', [UsuarioController::class, 'index']);
-Route::get('/usuario/create', [UsuarioController::class, 'create']);
-Route::post(
-    '/usuario/store',
-    [UsuarioController::class, 'store']
-)->name('usuario.store');
-
-Route::get('/usuario/edit/{id}',
-    [UsuarioController::class, 'edit']
-)->name('usuario.edit');
-Route::put(
-    '/usuario/update/{id}',
-    [UsuarioController::class, 'update']
-)->name('usuario.update');
-
-Route::delete(
-    '/usuario/{id}',
-    [UsuarioController::class, 'destroy']
-)->name('usuario.destroy');
-
-
-Route::resource('usuario', UsuarioController::class);
-
-Route::post(
-    '/usuario/search',
-    [UsuarioController::class, 'search']
-)->name('usuario.search');
-
-
-Route::get('/portarias', [PortariaController::class, 'index'])->name('portaria.index'); // ou use o nome da rota que preferir
-Route::get('/portarias/novo', [PortariaController::class, 'create'])->name('portaria.create');
-Route::post('/portarias', [PortariaController::class, 'store'])->name('portaria.store');
-Route::post('/portarias/pesquisar', [PortariaController::class, 'search'])->name('portaria.search');
-Route::get('/portarias/{id}/editar', [PortariaController::class, 'edit'])->name('portaria.edit');
-Route::put('/portarias/{id}', [PortariaController::class, 'update'])->name('portaria.update');
-Route::delete('/portarias/{id}', [PortariaController::class, 'destroy'])->name('portaria.destroy');
 
 // ===================== PLANOS VIP E APRESENTAÇÕES =====================
 // Só acessa quem está logado (middleware auth)
 Route::middleware(['auth'])->group(function () {
 
-    // CRUD de Planos
-    Route::get('/planos', [PlanoController::class, 'index'])->name('planos.index');
-    Route::get('/planos/novo', [PlanoController::class, 'create'])->name('planos.create');
-    Route::post('/planos', [PlanoController::class, 'store'])->name('planos.store');
-    Route::post('/planos/pesquisar', [PlanoController::class, 'search'])->name('planos.search');
-    Route::get('/planos/{id}/editar', [PlanoController::class, 'edit'])->name('planos.edit');
-    Route::put('/planos/{id}', [PlanoController::class, 'update'])->name('planos.update');
-    Route::delete('/planos/{id}', [PlanoController::class, 'destroy'])->name('planos.destroy');
+    // CRUD de Planos (apenas ADMIN)
+    Route::middleware(['perfil:ADMIN'])->group(function () {
+        Route::get('/planos', [PlanoController::class, 'index'])->name('planos.index');
+        Route::get('/planos/novo', [PlanoController::class, 'create'])->name('planos.create');
+        Route::post('/planos', [PlanoController::class, 'store'])->name('planos.store');
+        Route::post('/planos/pesquisar', [PlanoController::class, 'search'])->name('planos.search');
+        Route::get('/planos/{id}/editar', [PlanoController::class, 'edit'])->name('planos.edit');
+        Route::put('/planos/{id}', [PlanoController::class, 'update'])->name('planos.update');
+        Route::delete('/planos/{id}', [PlanoController::class, 'destroy'])->name('planos.destroy');
+    });
 
-    // CRUD de Apresentações
-    Route::get('/apresentacoes', [ApresentacaoController::class, 'index'])->name('apresentacoes.index');
-    Route::get('/apresentacoes/nova', [ApresentacaoController::class, 'create'])->name('apresentacoes.create');
-    Route::post('/apresentacoes', [ApresentacaoController::class, 'store'])->name('apresentacoes.store');
-    Route::post('/apresentacoes/pesquisar', [ApresentacaoController::class, 'search'])->name('apresentacoes.search');
-    Route::get('/apresentacoes/{id}/editar', [ApresentacaoController::class, 'edit'])->name('apresentacoes.edit');
-    Route::put('/apresentacoes/{id}', [ApresentacaoController::class, 'update'])->name('apresentacoes.update');
-    Route::delete('/apresentacoes/{id}', [ApresentacaoController::class, 'destroy'])->name('apresentacoes.destroy');
+    // CRUD de Apresentações (ADMIN, FUNCIONARIO, COMEDIANTE)
+    Route::middleware(['perfil:ADMIN,FUNCIONARIO,COMEDIANTE'])->group(function () {
+        Route::get('/apresentacoes', [ApresentacaoController::class, 'index'])->name('apresentacoes.index');
+        Route::get('/apresentacoes/nova', [ApresentacaoController::class, 'create'])->name('apresentacoes.create');
+        Route::post('/apresentacoes', [ApresentacaoController::class, 'store'])->name('apresentacoes.store');
+        Route::post('/apresentacoes/pesquisar', [ApresentacaoController::class, 'search'])->name('apresentacoes.search');
+        Route::get('/apresentacoes/{id}/editar', [ApresentacaoController::class, 'edit'])->name('apresentacoes.edit');
+        Route::put('/apresentacoes/{id}', [ApresentacaoController::class, 'update'])->name('apresentacoes.update');
+        Route::delete('/apresentacoes/{id}', [ApresentacaoController::class, 'destroy'])->name('apresentacoes.destroy');
+    });
 });
