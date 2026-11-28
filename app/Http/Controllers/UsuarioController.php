@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\TipoMensalidade;
 use App\Models\Usuario;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class UsuarioController extends Controller
 {
@@ -20,7 +22,8 @@ class UsuarioController extends Controller
         return view('usuario.form');
     }
 
-    public function validateForm(Request $request)
+    // $editando = true na edição: a senha passa a ser opcional (em branco = mantém a atual)
+    public function validateForm(Request $request, bool $editando = false)
     {
         $request->validate([
             'nome' => 'required',
@@ -29,9 +32,10 @@ class UsuarioController extends Controller
             'endereco' => 'required',
             'telefone' => 'required',
             'email' => 'required',
-            'password' => 'required',
+            'password' => $editando ? 'nullable' : 'required',
             'tipo_perfil' => 'required',
             'status_mensalidade' => 'required',
+            'tipo_mensalidade' => ['required', Rule::enum(TipoMensalidade::class)],
             'biometria' => 'required',
 
         ], [
@@ -44,6 +48,8 @@ class UsuarioController extends Controller
             'password.required' => 'O :attribute é obrigatório',
             'tipo_perfil.required' => 'O :attribute é obrigatório',
             'status_mensalidade.required' => 'O :attribute é obrigatório',
+            'tipo_mensalidade.required' => 'O :attribute é obrigatório',
+            'tipo_mensalidade.enum' => 'O :attribute selecionado é inválido',
             'biometria.required' => 'O :attribute é obrigatório',
 
         ]);
@@ -67,9 +73,16 @@ class UsuarioController extends Controller
 
     public function update(Request $request, $id)
     {
-        $this->validateForm($request);
+        $this->validateForm($request, editando: true);
 
-        Usuario::findOrFail($id)->update($request->all());
+        $dados = $request->all();
+
+        // Senha em branco na edição: não altera a senha atual
+        if (blank($dados['password'] ?? null)) {
+            unset($dados['password']);
+        }
+
+        Usuario::findOrFail($id)->update($dados);
 
         return redirect('usuario')->with('success', 'Registro Atualizado com sucesso!');
     }

@@ -14,6 +14,7 @@ use App\Http\Controllers\ApresentacaoController;
 use App\Http\Controllers\RegisterController;
 
 Route::get('/', [HomeController::class, 'index'])->middleware('auth')->name('home');
+Route::put('/meu-plano', [HomeController::class, 'atualizarPlano'])->middleware('auth')->name('meu-plano.update');
 
 // Authentication routes
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');

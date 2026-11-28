@@ -38,6 +38,7 @@
                 <option value="email" {{ request('tipo') == 'email' ? 'selected' : '' }}>Email</option>
                 <option value="tipo_perfil" {{ request('tipo') == 'tipo_perfil' ? 'selected' : '' }}>Tipo Perfil</option>
                 <option value="status_mensalidade" {{ request('tipo') == 'status_mensalidade' ? 'selected' : '' }}>Status Mensalidade</option>
+                <option value="tipo_mensalidade" {{ request('tipo') == 'tipo_mensalidade' ? 'selected' : '' }}>Tipo Mensalidade</option>
                 <option value="biometria" {{ request('tipo') == 'biometria' ? 'selected' : '' }}>Biometria</option>
             </select>
         </div>

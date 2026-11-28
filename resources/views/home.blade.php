@@ -87,6 +87,65 @@
             @endforeach
         </div>
 
+        <!-- Meu Plano VIP (usuário logado escolhe/troca o próprio plano) -->
+        <h2 class="h4 secao-titulo mb-1">Meu Plano VIP</h2>
+        <p class="small text-secondary mb-4">Escolha ou troque seu plano de sócio e a forma de cobrança.</p>
+
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        @endif
+
+        @if($errors->any())
+            <div class="alert alert-danger">
+                <ul class="mb-0 small">
+                    @foreach($errors->all() as $erro)
+                        <li>{{ $erro }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <div class="card card-taverna p-4 mb-5">
+            <div class="mb-3 small">
+                <span class="text-secondary">Plano atual:</span>
+                <span class="badge bg-dark border border-secondary texto-ouro text-uppercase">{{ $usuario->plano->nome ?? 'Nenhum' }}</span>
+                <span class="text-secondary ms-3">Cobrança:</span>
+                <span class="text-light">{{ \App\Enums\TipoMensalidade::tryFrom((string) $usuario->tipo_mensalidade)?->label() ?? '—' }}</span>
+                <span class="text-secondary ms-3">Status:</span>
+                <span class="badge {{ $usuario->status_mensalidade == 'ATIVO' ? 'bg-success text-dark' : 'bg-secondary text-light' }}">{{ $usuario->status_mensalidade ?? 'N/A' }}</span>
+            </div>
+
+            <form action="{{ route('meu-plano.update') }}" method="POST" class="row g-3 align-items-end">
+                @csrf
+                @method('PUT')
+                <div class="col-md-5">
+                    <label for="plano_id" class="form-label text-secondary">Plano VIP</label>
+                    <select name="plano_id" id="plano_id" class="form-select">
+                        <option value="">Sem plano (cancelar)</option>
+                        @foreach($planos as $plano)
+                            <option value="{{ $plano->id }}" {{ old('plano_id', $usuario->plano_id) == $plano->id ? 'selected' : '' }}>
+                                {{ $plano->nome }} — R$ {{ number_format($plano->valor_mensal, 2, ',', '.') }}/mês{{ $plano->permite_camarote ? ' (camarote)' : '' }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="tipo_mensalidade" class="form-label text-secondary">Tipo de Mensalidade</label>
+                    <select name="tipo_mensalidade" id="tipo_mensalidade" class="form-select" required>
+                        @foreach(\App\Enums\TipoMensalidade::cases() as $tipo)
+                            <option value="{{ $tipo->value }}" {{ old('tipo_mensalidade', $usuario->tipo_mensalidade ?? 'MENSAL') == $tipo->value ? 'selected' : '' }}>{{ $tipo->label() }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-ouro w-100">Salvar Plano</button>
+                </div>
+            </form>
+        </div>
+
         <!-- Cartaz da Casa -->
         @if(isset($proximosShows) && $proximosShows->count() > 0)
             <h2 class="h4 secao-titulo mb-1">Cartaz da Casa</h2>

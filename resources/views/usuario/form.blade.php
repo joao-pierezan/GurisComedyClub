@@ -101,6 +101,16 @@
                 </select>
             </div>
 
+            <!-- Tipo Mensalidade -->
+            <div class="col-md-4">
+                <label for="tipo_mensalidade" class="form-label text-secondary">Tipo Mensalidade *</label>
+                <select name="tipo_mensalidade" id="tipo_mensalidade" class="form-select" required>
+                    @foreach(\App\Enums\TipoMensalidade::cases() as $tipo)
+                        <option value="{{ $tipo->value }}" {{ old('tipo_mensalidade', $data->tipo_mensalidade ?? 'MENSAL') == $tipo->value ? 'selected' : '' }}>{{ $tipo->label() }}</option>
+                    @endforeach
+                </select>
+            </div>
+
             <!-- Status Mensalidade -->
             <div class="col-md-4">
                 <label for="status_mensalidade" class="form-label text-secondary">Status Mensalidade</label>
