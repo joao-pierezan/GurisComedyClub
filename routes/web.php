@@ -12,6 +12,10 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PlanoController;
 use App\Http\Controllers\ApresentacaoController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\ComentariosController;
+
+Route::get('/comentarios/search', [ComentariosController::class, 'search'])->name('comentarios.search');
+Route::resource('comentarios', ComentariosController::class)->except(['show']);
 
 Route::get('/', [HomeController::class, 'index'])->middleware('auth')->name('home');
 Route::put('/meu-plano', [HomeController::class, 'atualizarPlano'])->middleware('auth')->name('meu-plano.update');

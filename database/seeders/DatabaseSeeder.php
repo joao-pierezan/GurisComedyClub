@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             IngressoReservaSeeder::class,
             PagamentoSeeder::class,
             PortariaSeeder::class,
+            ComentarioSeeder::class,
         ]);
     }
 }

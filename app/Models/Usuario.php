@@ -63,4 +63,10 @@ class Usuario extends Authenticatable
     {
         return $this->belongsToMany(Show::class, 'apresentacoes', 'comediante_id', 'show_id');
     }
+
+    public function comentarios()
+    {
+        return $this->belongsToMany(Comentario::class, 'comentarios_usuarios'); 
+    }
+
 }
