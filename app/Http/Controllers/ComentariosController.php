@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\Usuario;
 use Illuminate\Http\Request;
 use App\Models\Comentario;
@@ -91,5 +92,16 @@ class ComentariosController extends Controller
             ->get();
 
         return view('comentarios.list', compact('dados')); // corrigido: era 'comentarios'
+    }
+    public function relatorio()
+    {
+        $dados = Comentario::with('usuario')->get();
+
+        $pdf = Pdf::loadView('comentarios.relatorio', [
+            'titulo' => 'Relatório de Comentários',
+            'dados'  => $dados,
+        ]);
+
+        return $pdf->download('relatorio_comentarios.pdf');
     }
 }

@@ -15,6 +15,7 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ComentariosController;
 
 Route::get('/comentarios/search', [ComentariosController::class, 'search'])->name('comentarios.search');
+Route::get('/comentarios/relatorio', [ComentariosController::class, 'relatorio'])->name('comentarios.relatorio');
 Route::resource('comentarios', ComentariosController::class)->except(['show']);
 
 Route::get('/', [HomeController::class, 'index'])->middleware('auth')->name('home');

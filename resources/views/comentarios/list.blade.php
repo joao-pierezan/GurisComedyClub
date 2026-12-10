@@ -7,9 +7,14 @@
         <h1 class="h3 secao-titulo mb-1">Comentários</h1>
         <p class="small text-secondary mb-0">O que o público está dizendo sobre o clube.</p>
     </div>
-    <a href="{{ route('comentarios.create') }}" class="btn btn-ouro">
-        <i class="bi bi-chat-left-text"></i> Escrever comentário
-    </a>
+    <div class="d-flex gap-2">
+        <a href="{{ route('comentarios.relatorio') }}" class="btn btn-outline-danger">
+            <i class="bi bi-file-earmark-pdf"></i> Gerar PDF
+        </a>
+        <a href="{{ route('comentarios.create') }}" class="btn btn-ouro">
+            <i class="bi bi-chat-left-text"></i> Escrever comentário
+        </a>
+    </div>
 </div>
 
 @if (session('success'))
