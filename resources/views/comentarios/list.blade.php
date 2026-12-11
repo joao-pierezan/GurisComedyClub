@@ -16,12 +16,7 @@
     </div>
 </div>
 
-@if (session('success'))
-    <div class="alert alert-success alert-dismissible fade show" role="alert">
-        {{ session('success') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-@endif
+{{-- A mensagem de sucesso ja aparece pelo layout main.blade.php --}}
 <div class="card card-taverna p-3 mb-4">
     <form action="{{ route('comentarios.search') }}" method="get" class="row g-2 align-items-center">
         <div class="col-md-9">
