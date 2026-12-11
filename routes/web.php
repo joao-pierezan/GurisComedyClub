@@ -35,10 +35,13 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth'])->group(function () {
+    Route::get('/ingressos/chart', [IngressoReservaController::class, 'chart'])->name('ingressos.chart');
     Route::resource('shows', ShowController::class)->only(['index']);
     Route::resource('ingressos', IngressoReservaController::class)->only(['index']);
 
     Route::middleware(['perfil:ADMIN,FUNCIONARIO'])->group(function () {
+        Route::get('/espacos/chart', [EspacoController::class, 'chart'])->name('espacos.chart');
+        Route::get('/pagamentos/chart', [PagamentoController::class, 'chart'])->name('pagamentos.chart');
         Route::resource('espacos', EspacoController::class)->only(['index']);
         Route::resource('pagamentos', PagamentoController::class)->only(['index']);
         Route::get('/portarias', [PortariaController::class, 'index'])->name('portaria.index');

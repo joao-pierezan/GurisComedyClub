@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Charts\IngressoChart;
 use App\Enums\StatusIngresso;
 use App\Enums\TipoIngresso;
 use App\Models\Espaco;
@@ -83,6 +84,11 @@ class IngressoReservaController extends Controller
     {
         $ingresso->delete();
         return redirect()->route('ingressos.index')->with('sucesso', 'Ingresso/Reserva removido com sucesso!');
+    }
+
+    public function chart(IngressoChart $chart)
+    {
+        return view('ingressos.chart', ['chart' => $chart->build()]);
     }
 
     private function validateRequest(Request $request): array

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Charts\EspacoChart;
 use App\Models\Espaco;
 use App\Enums\TipoEspaco;
 use Illuminate\Http\Request;
@@ -75,5 +76,10 @@ class EspacoController extends Controller
     {
         $espaco->delete();
         return redirect()->route('espacos.index')->with('sucesso', 'Espaço removido com sucesso!');
+    }
+
+    public function chart(EspacoChart $chart)
+    {
+        return view('espacos.chart', ['chart' => $chart->build()]);
     }
 }

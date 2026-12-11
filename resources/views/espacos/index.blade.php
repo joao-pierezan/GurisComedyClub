@@ -10,7 +10,10 @@
                 <h1 class="h3 secao-titulo mb-1">Espaços do Salão</h1>
                 <p class="small text-secondary mb-0">Mesas e camarotes batizados em homenagem aos grandes nomes da comédia.</p>
             </div>
-            <a href="{{ route('espacos.create') }}" class="btn btn-ouro">+ Novo Espaço</a>
+            <div class="d-flex gap-2">
+                <a href="{{ route('espacos.chart') }}" class="btn btn-outline-warning">Gráfico</a>
+                <a href="{{ route('espacos.create') }}" class="btn btn-ouro">+ Novo Espaço</a>
+            </div>
         </div>
 
         @if(session('sucesso'))

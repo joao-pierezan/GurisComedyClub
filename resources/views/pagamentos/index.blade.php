@@ -30,7 +30,10 @@
                 <h1 class="h3 secao-titulo mb-1">Controle Financeiro & Pagamentos</h1>
                 <p class="small text-secondary mb-0">Registros de entradas de bilheteria, mensalidades e emissão de Notas Fiscais.</p>
             </div>
-            <a href="{{ route('pagamentos.create') }}" class="btn btn-ouro">+ Novo Pagamento</a>
+            <div class="d-flex gap-2">
+                <a href="{{ route('pagamentos.chart') }}" class="btn btn-outline-warning">Gráfico</a>
+                <a href="{{ route('pagamentos.create') }}" class="btn btn-ouro">+ Novo Pagamento</a>
+            </div>
         </div>
 
         @if(session('sucesso'))

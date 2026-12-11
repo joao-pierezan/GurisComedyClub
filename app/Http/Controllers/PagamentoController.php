@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Charts\PagamentoChart;
 use App\Models\Pagamento;
 use App\Models\Usuario;
 use App\Models\IngressoReserva;
@@ -119,5 +120,10 @@ class PagamentoController extends Controller
     {
         $pagamento->delete();
         return redirect()->route('pagamentos.index')->with('sucesso', 'Pagamento removido com sucesso!');
+    }
+
+    public function chart(PagamentoChart $chart)
+    {
+        return view('pagamentos.chart', ['chart' => $chart->build()]);
     }
 }
