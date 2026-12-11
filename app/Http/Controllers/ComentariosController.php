@@ -43,7 +43,7 @@ class ComentariosController extends Controller
         $comentario = Comentario::create($request->only('nota', 'texto'));
 
         // salva o usuário na tabela pivô comentarios_usuarios
-        $comentario->usuario()->sync([$request->usuario_id]);
+        $comentario->usuario()->attach($request->usuario_id);
 
         return redirect('comentarios')->with("success", 'registro salvo!!!');
     }
@@ -62,7 +62,6 @@ class ComentariosController extends Controller
         $comentario = Comentario::findOrFail($id);
         $comentario->update($request->only('nota', 'texto'));
 
-        // atualiza o usuário na tabela pivô
         $comentario->usuario()->sync([$request->usuario_id]);
 
         return redirect('comentarios')->with("success", 'Registro atualizado');
@@ -72,7 +71,7 @@ class ComentariosController extends Controller
     {
         $comentario = Comentario::findOrFail($id);
 
-        // remove os vínculos da tabela pivô antes de apagar
+        // remove os vinculos da tabela pivo antes de apagar
         $comentario->usuario()->detach();
         $comentario->delete();
 
@@ -86,12 +85,12 @@ class ComentariosController extends Controller
         $dados = Comentario::with('usuario')
             ->where('texto', 'like', "%{$busca}%")
             ->orWhere('nota', 'like', "%{$busca}%")
-            ->orWhereHas('usuario', function ($query) use ($busca) { // busca o nome na tabela de usuários
+            ->orWhereHas('usuario', function ($query) use ($busca) { // busca o nome na tabela de usarios, com uma função amonima
                 $query->where('nome', 'like', "%{$busca}%");
             })
             ->get();
 
-        return view('comentarios.list', compact('dados')); // corrigido: era 'comentarios'
+        return view('comentarios.list', compact('dados'));
     }
     public function relatorio()
     {

@@ -21,17 +21,15 @@
                 <th>Usuário</th>
                 <th>Nota</th>
                 <th>Comentário</th>
-                <th>Data</th>
             </tr>
         </thead>
         <tbody>
             @forelse ($dados as $item)
                 <tr>
                     <td>{{ $item->id }}</td>
-                    <td>{{ $item->usuario->pluck('nome')->implode(', ') ?: 'Anônimo' }}</td>
+                    <td>{{ $item->usuario->pluck('nome')->implode(', ') }}</td>
                     <td>{{ $item->nota }}/10</td>
                     <td>{{ $item->texto }}</td>
-                    <td>{{ $item->created_at ? $item->created_at->format('d/m/Y H:i') : '-' }}</td>
                 </tr>
             @empty
                 <tr>
