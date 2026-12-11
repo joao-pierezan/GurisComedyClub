@@ -13,6 +13,7 @@ use App\Http\Controllers\PlanoController;
 use App\Http\Controllers\ApresentacaoController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ComentariosController;
+use App\Http\Controllers\ProdutoController;
 
 Route::get('/comentarios/search', [ComentariosController::class, 'search'])->name('comentarios.search');
 Route::get('/comentarios/relatorio', [ComentariosController::class, 'relatorio'])->name('comentarios.relatorio');
@@ -90,5 +91,20 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/apresentacoes/{id}/editar', [ApresentacaoController::class, 'edit'])->name('apresentacoes.edit');
         Route::put('/apresentacoes/{id}', [ApresentacaoController::class, 'update'])->name('apresentacoes.update');
         Route::delete('/apresentacoes/{id}', [ApresentacaoController::class, 'destroy'])->name('apresentacoes.destroy');
+    });
+});
+
+// ===================== CARDÁPIO DO BAR (PRODUTOS) =====================
+// Só acessa quem está logado; apenas ADMIN cadastra, edita e exclui
+Route::middleware(['auth'])->group(function () {
+    Route::get('/produtos', [ProdutoController::class, 'index'])->name('produtos.index');
+    Route::get('/produtos/pesquisar', [ProdutoController::class, 'search'])->name('produtos.search');
+
+    Route::middleware(['perfil:ADMIN'])->group(function () {
+        Route::get('/produtos/novo', [ProdutoController::class, 'create'])->name('produtos.create');
+        Route::post('/produtos', [ProdutoController::class, 'store'])->name('produtos.store');
+        Route::get('/produtos/{id}/editar', [ProdutoController::class, 'edit'])->name('produtos.edit');
+        Route::put('/produtos/{id}', [ProdutoController::class, 'update'])->name('produtos.update');
+        Route::delete('/produtos/{id}', [ProdutoController::class, 'destroy'])->name('produtos.destroy');
     });
 });

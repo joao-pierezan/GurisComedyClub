@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             PagamentoSeeder::class,
             PortariaSeeder::class,
             ComentarioSeeder::class,
+            ProdutoSeeder::class,
         ]);
     }
 }

@@ -10,3 +10,8 @@ apresentacoes/bruna.jpg        https://unsplash.com/photos/1503095396549-8077592
 apresentacoes/gala.jpg         https://unsplash.com/photos/1511671782779-c97d3d27a1d4
 apresentacoes/improviso.jpg    https://unsplash.com/photos/1507676184212-d03ab07a01bf
 apresentacoes/open_mic.jpg     https://unsplash.com/photos/1508700115892-45ecd05ae2ad
+produtos/batata.jpg            https://unsplash.com/photos/1573080496219-bb080dd4f877
+produtos/chopp.jpg             https://unsplash.com/photos/1608270586620-248524c67de9
+produtos/refrigerante.jpg      https://unsplash.com/photos/1622483767028-3f66f32aef97
+produtos/brownie.jpg           https://unsplash.com/photos/1606313564200-e75d5e30476c
+produtos/pastel.jpg            https://unsplash.com/photos/1601050690597-df0568f70950
