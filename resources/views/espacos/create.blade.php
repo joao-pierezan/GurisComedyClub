@@ -23,7 +23,6 @@
     <nav class="navbar navbar-expand-lg border-bottom">
         <div class="container">
             <a class="navbar-brand fw-bold text-uppercase" href="{{ route('home') }}">Guris Comedy Club</a>
-            <a href="{{ route('espacos.index') }}" class="btn btn-outline-secondary btn-sm text-light">Voltar para Espaços</a>
         </div>
     </nav>
 

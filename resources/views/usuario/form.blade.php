@@ -15,7 +15,6 @@
         <h1 class="h3 secao-titulo mb-1">{{ !empty($data->id) ? 'Editar Usuário' : 'Cadastrar Novo Usuário' }}</h1>
         <p class="small text-secondary mb-0">Preencha os campos abaixo com as informações do perfil.</p>
     </div>
-    <a href="{{ url('usuarios') }}" class="btn btn-outline-secondary btn-sm text-light">Voltar para Usuários</a>
 </div>
 
 @if($errors->any())

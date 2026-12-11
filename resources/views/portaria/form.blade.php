@@ -15,7 +15,6 @@
         <h1 class="h3 secao-titulo mb-1">{{ !empty($data->id) ? 'Editar Entrada' : 'Cadastrar Nova Entrada' }}</h1>
         <p class="small text-secondary mb-0">Preencha os campos abaixo com as informações da entrada.</p>
     </div>
-    <a href="{{ url('portarias') }}" class="btn btn-outline-secondary btn-sm text-light">Voltar para Portaria</a>
 </div>
 
 @if($errors->any())
